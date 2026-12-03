@@ -105,12 +105,14 @@
   if (list && more) {
     var STEP = 10, shown = list.children.length, en = lang === 'en';
     var ini = function(nm){ return nm.split(/\s+/).slice(0, 2).map(function(w){ return w[0] || ''; }).join('').toUpperCase(); };
-    // keep in step with review_card() in _src/build.py
+    // keep in step with text_lang()/review_card() in _src/build.py
+    var tlang = function(t){ return /[іїєґІЇЄҐ]/.test(t) ? 'uk' : /[а-яА-ЯёЁ]/.test(t) ? 'ru' : ''; };
+    var la = function(t){ var l = tlang(t); return l && l !== lang ? ' lang="' + l + '"' : ''; };
     var card = function(o){
       var s = 0; o.r.forEach(function(v){ s += v; }); s = (s / o.r.length / 2).toFixed(1);
       var av = o.av ? '<img class="av" src="/img/reviews/av/' + esc(o.av) + '.webp" alt="" loading="lazy" width="30" height="30">' : '<span class="av">' + esc(ini(o.nm)) + '</span>';
-      return '<article class="rc' + (o.x.length > 150 ? ' big' : '') + '"><div class="rc-task"><span>' + esc(o.t) + '</span><b>' + o.a.toLocaleString('uk-UA') + ' ' + esc(L.cur) + '</b></div>' +
-        '<blockquote>' + esc(o.x) + '</blockquote><div class="rc-by">' + av + '<b>' + esc(o.nm) + '</b><small>' + esc(o.s ? L['rv.safe'] : L['rv.pers']) + ' · ' + (en ? s : s.replace('.', ',')) + '/5</small></div></article>';
+      return '<article class="rc' + (o.x.length > 150 ? ' big' : '') + '"><div class="rc-task"><span' + la(o.t) + '>' + esc(o.t) + '</span><b>' + o.a.toLocaleString(en ? 'en-US' : 'uk-UA') + ' ' + esc(L.cur) + '</b></div>' +
+        '<blockquote' + la(o.x) + '>' + esc(o.x) + '</blockquote><div class="rc-by">' + av + '<b>' + esc(o.nm) + '</b><small>' + esc(o.s ? L['rv.safe'] : L['rv.pers']) + ' · ' + (en ? s : s.replace('.', ',')) + '/5</small></div></article>';
     };
     var sync = function(){
       var total = window.RV ? RV.length : shown;

@@ -347,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color
 .foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
 .foot .logo{font-size:22px;gap:8px;color:#fff}
 .foot .logo svg{width:28px;height:28px}
-.foot a.fl{color:#fff;font-weight:600}
+.foot a.fl{color:#fff;font-weight:600;display:inline-flex;align-items:center;min-height:32px}
 .foot a.fl:hover{color:var(--lime)}
 .foot .fc{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 
@@ -397,7 +397,7 @@ dialog.pm::backdrop{background:rgba(3,6,14,.72);-webkit-backdrop-filter:blur(4px
 @media (max-width:1020px){
   nav.menu,.hdr .h-cta{display:none}
   .burger{display:inline-flex}
-  .mnav{position:fixed;left:0;right:0;top:80px;bottom:0;z-index:29;display:flex;flex-direction:column;gap:6px;padding:20px 20px 28px;background:rgba(5,9,20,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .mnav{position:fixed;left:0;right:0;top:80px;bottom:0;z-index:29;display:flex;flex-direction:column;gap:6px;padding:20px 20px 28px;background:var(--bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
   header.open .mnav{opacity:1;visibility:visible;transform:none}
   .mnav a.ml{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:22px;font-weight:700;border-bottom:1px solid var(--line)}
   .mnav a.ml:after{content:"→";color:var(--lime)}

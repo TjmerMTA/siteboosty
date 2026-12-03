@@ -205,18 +205,28 @@ def initials(name):
     return ''.join(w[0] for w in name.split()[:2] if w).upper()
 
 
+def text_lang(t):  # keep in step with tlang() in assets/site.js
+    return 'uk' if re.search(r"[іїєґІЇЄҐ]", t) else 'ru' if re.search(r'[а-яА-ЯёЁ]', t) else ''
+
+
+def lang_attr(t, page_lang):
+    tl = text_lang(t)
+    return ' lang="%s"' % tl if tl and tl != page_lang else ''
+
+
 def review_card(o, d, lang):  # keep in step with card() in assets/site.js
     sc = sum(o['r']) / len(o['r']) / 2
     if o['av']:
         av = '<img class="av" src="/img/reviews/av/%s.webp" alt="" loading="lazy" width="30" height="30">' % e(o['av'])
     else:
         av = '<span class="av">%s</span>' % e(initials(o['nm']))
-    amount = '{:,}'.format(o['a']).replace(',', ' ')
+    amount = '{:,}'.format(o['a']) if lang == 'en' else '{:,}'.format(o['a']).replace(',', '\u00a0')
     score = ('%.1f' % sc) if lang == 'en' else ('%.1f' % sc).replace('.', ',')
     kind = d['rv.safe'] if o['s'] else d['rv.pers']
-    return ('<article class="rc%s"><div class="rc-task"><span>%s</span><b>%s %s</b></div><blockquote>%s</blockquote>'
+    return ('<article class="rc%s"><div class="rc-task"><span%s>%s</span><b>%s %s</b></div><blockquote%s>%s</blockquote>'
             '<div class="rc-by">%s<b>%s</b><small>%s · %s/5</small></div></article>') % (
-        ' big' if len(o['x']) > 150 else '', e(o['t']), amount, e(d['cur']), e(o['x']), av, e(o['nm']), e(kind), score)
+        ' big' if len(o['x']) > 150 else '', lang_attr(o['t'], lang), e(o['t']), amount, e(d['cur']),
+        lang_attr(o['x'], lang), e(o['x']), av, e(o['nm']), e(kind), score)
 
 
 # ---------- head pieces ----------
