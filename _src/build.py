@@ -36,6 +36,9 @@ SERVICE_SLUGS = {'remont-saytu', 'remont-sayta'}
 PAIRS = [('remont-saytu', 'remont-sayta'), ('vpaly-pozytsii-pislia-redyzainu', 'upali-pozitsii-posle-redizayna')]
 MONTHS = {'uk': 'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(),
           'ru': 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()}
+MONTHS_NOM = {'uk': 'січень лютий березень квітень травень червень липень серпень вересень жовтень листопад грудень'.split(),
+              'ru': 'январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь'.split(),
+              'en': 'January February March April May June July August September October November December'.split()}
 REVIEWS_FIRST = 10  # reviews written into the HTML; the rest come with "show more"
 JS_KEYS = re.compile(r'^(p\.|pm\.visit$|rv\.(safe|pers|count)$|cur$|pl\.|g\.)')
 e = html.escape
@@ -229,6 +232,30 @@ def review_card(o, d, lang):  # keep in step with card() in assets/site.js
         lang_attr(o['x'], lang), e(o['x']), av, e(o['nm']), e(kind), score)
 
 
+# ---------- fresh reviews (current profile, _src/reviews-fresh.json) ----------
+def fresh_card(o, d, lang):
+    amount = '{:,}'.format(o['amount']) if lang == 'en' else '{:,}'.format(o['amount']).replace(',', '\u00a0')
+    size = ' big' if len(o['text']) > 400 else ' mid' if len(o['text']) > 150 else ''
+    la = ' lang="%s"' % o['lang'] if o['lang'] != lang else ''
+    when = '~%s %s' % (MONTHS_NOM[lang][int(o['month'][5:]) - 1], o['month'][:4])
+    if o.get('personal'):
+        when = '%s · %s' % (d['rv.pers'], when)
+    return ('<article class="rc%s"><div class="rc-task"><span%s>%s</span><b>%s %s</b></div><blockquote%s>%s</blockquote>'
+            '<div class="rc-by"><span class="av" aria-hidden="true">%s</span><span class="rc-who"><b>%s</b><small>%s</small></span>'
+            '<small>%s/5</small></div></article>') % (
+        size, la, e(o['title']), amount, e(d['cur'] if o['cur'] == 'UAH' else o['cur']), la, e(o['text']),
+        e(initials(o['name'])), e(o['name']), e(when), num(o['score'], lang))
+
+
+def fresh_ctx(fresh, d, lang):
+    items = fresh['reviews']
+    score = sum(o['score'] for o in items) / len(items)
+    avg = '%.1f' % score if lang == 'en' else ('%.1f' % score).replace('.', ',')
+    fill = lambda t: t.replace('{n}', str(len(items))).replace('{avg}', avg).replace('{s}', str(fresh['success']))
+    return {'_fr_tot': fill(d['fr.tot']), '_fr_hero': fill(d['fr.hero']),
+            '_fr_reviews': '\n'.join(fresh_card(o, d, lang) for o in items)}
+
+
 # ---------- head pieces ----------
 def alternates(alts, xdefault):
     out = ['<link rel="alternate" hreflang="%s" href="%s%s">' % (l, SITE, u) for l, u in alts.items()]
@@ -327,6 +354,7 @@ def load_texts():
 def build_home(dicts, pages):
     rv, avg, crit = load_reviews()
     page_tpl = read(SRC, 'page.html')
+    fresh = json.loads(read(SRC, 'reviews-fresh.json'))
     for lang in LANGS:
         d = dicts[lang]
         a = num(avg, lang)
@@ -352,6 +380,7 @@ def build_home(dicts, pages):
             _rv_count=d['rv.count'].replace('{n}', str(min(REVIEWS_FIRST, len(rv)))).replace('{t}', str(len(rv))),
             _rv_total='%d %s.' % (len(rv), d['rv.k2b']),
         )
+        ctx.update(fresh_ctx(fresh, d, lang))
         out = render(page_tpl, ctx)
         write(rel_path(HOME[lang]), out)
         pages.append(dict(url=HOME[lang], alts=alts, xdefault='/', html=out))

@@ -20,7 +20,9 @@ No dependencies. Commit the generated files together with the sources (GitHub Pa
 | `i18n/uk.json`, `ru.json`, `en.json` | all page text per language |
 | `lastmod.json` | sitemap dates; a page's date moves only when its content changes |
 | `/assets/site.css`, `/assets/site.js` | shared CSS and JS, edited in place; the build adds `?v=<hash>` |
-| `/reviews.js` | review data; the first 10 reviews are written into the HTML, the rest load with "show more" |
+| `reviews-fresh.json` | reviews of the current Freelancehunt profile, verbatim; totals on the page are counted from it |
+| `/img/cases/` | case screenshots (WebP, 150 KB at most) |
+| `/reviews.js` | review data of the previous account; the first 10 reviews are written into the HTML, the rest load with "show more" |
 
 Template syntax: `{{key}}` text (escaped), `{{!key}}` raw HTML built by `build.py`, `{{> part}}` include,
 `{{#key}}…{{/key}}` shown only if the value is set, `<!--- … --->` source-only comment. A missing key stops the build.
