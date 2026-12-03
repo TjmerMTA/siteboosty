@@ -25,4 +25,52 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://siteboosty.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/"/>
   </url>
+  <url>
+    <loc>https://siteboosty.com/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://siteboosty.com/ru/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://siteboosty.com/ru/blog/oshibka-500-belyy-ekran-wordpress/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/blog/oshibka-500-belyy-ekran-wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/ru/blog/oshibka-500-belyy-ekran-wordpress/"/>
+  </url>
+  <url>
+    <loc>https://siteboosty.com/ru/remont-sayta/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/remont-saytu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/remont-sayta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/remont-saytu/"/>
+  </url>
+  <url>
+    <loc>https://siteboosty.com/remont-saytu/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/remont-saytu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/remont-sayta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/remont-saytu/"/>
+  </url>
+  <url>
+    <loc>https://siteboosty.com/ru/blog/upali-pozitsii-posle-redizayna/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/blog/vpaly-pozytsii-pislia-redyzainu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/blog/upali-pozitsii-posle-redizayna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/blog/vpaly-pozytsii-pislia-redyzainu/"/>
+  </url>
+  <url>
+    <loc>https://siteboosty.com/blog/vpaly-pozytsii-pislia-redyzainu/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/blog/vpaly-pozytsii-pislia-redyzainu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/blog/upali-pozitsii-posle-redizayna/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/blog/vpaly-pozytsii-pislia-redyzainu/"/>
+  </url>
 </urlset>

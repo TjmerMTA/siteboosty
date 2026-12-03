@@ -530,3 +530,84 @@ dialog.pm::backdrop{background:rgba(3,6,14,.72);-webkit-backdrop-filter:blur(4px
 .e404-alt a:hover{color:var(--lime)}
 @media (max-width:640px){.e404{padding:40px 0}.e404-code{font-size:72px}.e404-stamp{top:64px;right:16px}}
 
+
+/* ---------- home: profile link, "more" links in the price list ---------- */
+.rv-cur{color:var(--lime);font-weight:600;font-size:15px;border-bottom:1.5px solid rgba(198,242,78,.45)}
+.rv-cur:hover{border-color:var(--lime)}
+.item.has-more .gl{display:flex;flex-wrap:wrap;gap:6px 22px}
+.item.has-more .gl a:hover{text-decoration:underline;text-underline-offset:3px}
+.gl-more{color:#fff}
+
+/* ---------- blog, articles, service pages ---------- */
+.post{padding:28px 0 96px;min-height:60vh}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;font-size:14px;color:var(--muted)}
+.crumbs li{display:flex;align-items:center;min-width:0}
+.crumbs li+li:before{content:"/";margin:0 10px;color:#5d6784}
+.crumbs a{color:var(--soft)}
+.crumbs a:hover{color:var(--lime)}
+.crumbs [aria-current]{color:var(--muted);overflow-wrap:anywhere}
+.post-in{max-width:760px;margin:0 auto}
+.post-head{margin-top:36px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.post-head h1{margin-top:4px;max-width:none;font-size:46px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.blog-head{max-width:760px;border-bottom:0;padding-bottom:0}
+.blog-head .lead{max-width:60ch}
+.post-meta{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:15px;color:var(--soft)}
+.post-meta>span:last-child{display:flex;flex-direction:column;gap:3px}
+.post-meta b{color:#fff}
+.post-meta .mono{font:500 12.5px/1.35 var(--mono);color:var(--muted)}
+.prose{max-width:72ch;margin-top:32px;font-size:18px;line-height:1.65;color:#dde2ec}
+.prose>*+*{margin-top:18px}
+.prose h2{margin-top:52px;font-size:30px;line-height:1.2;color:#fff;scroll-margin-top:96px}
+.prose h3{margin-top:34px;font-size:21px;line-height:1.3;color:#fff;scroll-margin-top:96px}
+.prose h2+*,.prose h3+*{margin-top:12px}
+.prose a{color:var(--lime);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.prose a:hover{text-decoration-thickness:2.5px}
+.prose strong{color:#fff;font-weight:700}
+.prose ul,.prose ol{padding-left:0;list-style:none;display:grid;gap:10px}
+.prose li{position:relative;padding-left:30px}
+.prose ul>li:before{content:"";position:absolute;left:6px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.prose ol{counter-reset:o}
+.prose ol>li{counter-increment:o}
+.prose ol>li:before{content:counter(o);position:absolute;left:0;top:.15em;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(198,242,78,.14);color:var(--lime);font:500 12.5px/1 var(--mono)}
+.prose code{font:500 .86em/1.4 var(--mono);background:rgba(255,255,255,.07);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere;color:#f2f4f8}
+.prose pre{background:#0a1022;border:1px solid var(--line2);border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:15px;line-height:1.6}
+.prose pre code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap:normal;white-space:pre;color:#e9edf6}
+.prose .faq{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.prose .faq h3{margin-top:0;font-size:19px}
+.prose .faq p{margin-top:8px;color:var(--muted);font-size:17px}
+.prose .faq+.faq{margin-top:12px}
+.post-cta{position:relative;overflow:hidden;margin-top:56px;padding:34px;border:1px solid rgba(198,242,78,.4);border-radius:22px;background:linear-gradient(135deg,rgba(198,242,78,.10),rgba(37,99,235,.12) 60%,rgba(13,20,40,.8))}
+.post-cta h2{font-size:30px}
+.post-cta p{margin-top:10px;max-width:56ch;color:#d5dbe7;font-size:17px}
+.post-cta .ctas{align-items:center;margin-top:22px}
+.cta-or{color:var(--muted);font-size:15px}
+.related{margin-top:56px}
+.related h2{font-size:26px}
+.post-cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
+.blog-head+.post-cards{margin-top:40px}
+.post-card{height:100%;display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .2s}
+.post-card:hover{border-color:rgba(198,242,78,.45)}
+.post-card h2,.post-card h3{font-size:22px;line-height:1.2;letter-spacing:-.015em}
+.post-card:hover h2,.post-card:hover h3{color:var(--lime)}
+.post-card p{color:var(--muted);font-size:15px;flex:1}
+.pc-tag{align-self:flex-start;font:500 12px/1.3 var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.05em}
+.pc-meta{font:500 12.5px/1.3 var(--mono);color:var(--muted)}
+.pc-go{font-weight:700;font-size:15px;color:var(--lime)}
+.post .post-cta{max-width:none}
+.blog-head~.post-cta{margin-top:48px}
+@media (max-width:640px){
+  .post{padding:20px 0 64px}
+  .post-head{margin-top:24px}
+  .post-head h1{font-size:32px}
+  .prose{font-size:17px}
+  .prose h2{font-size:25px;margin-top:42px}
+  .prose h3{font-size:19px}
+  .prose pre{padding:14px;font-size:13.5px;border-radius:12px}
+  .prose .faq{padding:18px}
+  .post-cta{padding:26px 18px}
+  .post-cta h2{font-size:25px}
+  .post-cta .ctas{flex-direction:column;align-items:stretch}
+  .post-cta .ctas .call,.cta-or{align-self:center}
+  .post-cards{grid-template-columns:1fr}
+  .post-card{padding:20px}
+}

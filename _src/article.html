@@ -1,0 +1,33 @@
+{{> head}}
+{{> header}}
+
+<main class="post glow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="{{crumb.label}}"><ol>{{!_crumbs}}</ol></nav>
+    <article class="post-in">
+      <header class="post-head">
+        <div class="eyebrow"><i></i><span>{{_kind}}</span></div>
+        <h1>{{_h1}}</h1>
+        <p class="post-meta"><span class="me-mini" aria-hidden="true">{{me.ini}}</span><span><span>{{art.by}}: <b>{{me.name}}</b>, {{me.role}}</span><span class="mono"><time datetime="{{_date}}">{{_date_h}}</time> · {{_min}} {{art.min}}</span></span></p>
+      </header>
+      <div class="prose">
+{{!_body}}
+      </div>
+      <aside class="post-cta">
+        <h2>{{cta.h}}</h2>
+        <p>{{cta.p}}</p>
+        <div class="ctas">
+          <a class="btn btn-lime js-tg" href="https://t.me/webdev342" target="_blank" rel="noopener" onclick="lead('{{_tg}}')"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>{{cta.tg}}</span></a>
+          <span class="cta-or">{{cta.or}}</span>
+          <a class="call js-phone js-phone-num" href="tel:+380686573262" onclick="lead('{{_ph}}')">+380 68 657 32 62</a>
+        </div>
+      </aside>
+      {{#_related}}<nav class="related" aria-label="{{art.related}}"><h2>{{art.related}}</h2><ul class="post-cards">{{!_related}}</ul></nav>{{/_related}}
+    </article>
+  </div>
+</main>
+
+{{> footer}}
+{{> sticky}}
+</body>
+</html>

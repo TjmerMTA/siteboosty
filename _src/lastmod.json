@@ -1,14 +1,42 @@
 {
- "en": {
+ "/": {
   "date": "2026-12-03",
-  "hash": "48aa4bc8835314e71c650f00160deebedd90ca27"
+  "hash": "a063f6ea26aab971c732b4d3ee1507c1de2915e2"
  },
- "ru": {
+ "/blog/": {
   "date": "2026-12-03",
-  "hash": "7fef653187b2c57662e66e8f1ca2cdfb111e8c1d"
+  "hash": "3bed61f02f8e4e7d89c9cbb2ab495cfe5061e7b5"
  },
- "uk": {
+ "/blog/vpaly-pozytsii-pislia-redyzainu/": {
   "date": "2026-12-03",
-  "hash": "c481dfa536d354334fd22b475d56d1fbb3033fe9"
+  "hash": "d03e4f7f1188b639ca12486fed7375a8fd81e88a"
+ },
+ "/en/": {
+  "date": "2026-12-03",
+  "hash": "65d515c1ba370a045086f6c9ee9cb4c5ad8bfbf8"
+ },
+ "/remont-saytu/": {
+  "date": "2026-12-03",
+  "hash": "04a0019a551700953a103d4824593418bfaa79e6"
+ },
+ "/ru/": {
+  "date": "2026-12-03",
+  "hash": "3c70ec68f59ff68048f81ed2dd75fa755f20adda"
+ },
+ "/ru/blog/": {
+  "date": "2026-12-03",
+  "hash": "5dfc30c9d986144a55682bee18779b225012894c"
+ },
+ "/ru/blog/oshibka-500-belyy-ekran-wordpress/": {
+  "date": "2026-12-03",
+  "hash": "9a1d26335da4fce728615ac2af91778398c07c51"
+ },
+ "/ru/blog/upali-pozitsii-posle-redizayna/": {
+  "date": "2026-12-03",
+  "hash": "8dea496c2fcc6d5f0bf99bb8c22538c753785ef0"
+ },
+ "/ru/remont-sayta/": {
+  "date": "2026-12-03",
+  "hash": "bfa2e3e25df268947b7af1cf0dd60634831efa8c"
  }
 }

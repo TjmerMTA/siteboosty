@@ -1,0 +1,29 @@
+{{> head}}
+{{> header}}
+
+<main class="post glow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="{{crumb.label}}"><ol>{{!_crumbs}}</ol></nav>
+    <header class="post-head blog-head">
+      <div class="eyebrow"><i></i><span>{{nav.blog}}</span></div>
+      <h1>{{blog.h1}}</h1>
+      <div class="h2line"></div>
+      {{!_intro}}
+    </header>
+    <ul class="post-cards">{{!_cards}}</ul>
+    <aside class="post-cta">
+      <h2>{{cta.h}}</h2>
+      <p>{{cta.p}}</p>
+      <div class="ctas">
+        <a class="btn btn-lime js-tg" href="https://t.me/webdev342" target="_blank" rel="noopener" onclick="lead('{{_tg}}')"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>{{cta.tg}}</span></a>
+        <span class="cta-or">{{cta.or}}</span>
+        <a class="call js-phone js-phone-num" href="tel:+380686573262" onclick="lead('{{_ph}}')">+380 68 657 32 62</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+{{> footer}}
+{{> sticky}}
+</body>
+</html>
