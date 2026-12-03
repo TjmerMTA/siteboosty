@@ -1,0 +1,23 @@
+{{> head}}
+{{> header}}
+
+<main class="e404">
+  <div class="wrap">
+    <div class="ticket e404-card">
+      <div class="t-head"><b>404</b><span>siteboosty.com</span></div>
+      <div class="stamp e404-stamp">{{e404.stamp}}</div>
+      <div class="e404-code" aria-hidden="true">404</div>
+      <h1>{{e404.h}}</h1>
+      <p class="e404-p">{{e404.p}}</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="/">{{e404.home}}</a>
+        <a class="btn btn-ghost js-tg" href="https://t.me/webdev342" target="_blank" rel="noopener" onclick="lead('telegram')"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>{{cta.tg}}</span></a>
+      </div>
+      <p class="e404-alt"><a href="/ru/" lang="ru" hreflang="ru">RU: Такой страницы нет — на главную →</a><a href="/en/" lang="en" hreflang="en">EN: Page not found — go to the home page →</a></p>
+    </div>
+  </div>
+</main>
+
+{{> footer}}
+</body>
+</html>
