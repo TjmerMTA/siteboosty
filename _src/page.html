@@ -113,7 +113,7 @@
           <div class="byline"><span class="me-mini" aria-hidden="true">{{me.ini}}</span><span><b><span>{{me.name}}</span> · <span>{{me.role}}</span> · <a class="js-tg" href="https://t.me/webdev342" target="_blank" rel="noopener" onclick="lead('telegram')">@webdev342</a></b><span class="mono">{{hero.hint}}</span></span></div>
           <a class="proof" href="#reviews">
             <span class="faces"><img src="/img/reviews/av/S03026.webp" width="34" height="34" alt=""><img src="/img/reviews/av/newima777.webp" width="34" height="34" alt=""><img src="/img/reviews/av/internetkz.webp" width="34" height="34" alt=""><img src="/img/reviews/av/depay-188.webp" width="34" height="34" alt=""><img src="/img/reviews/av/liubomyrr.webp" width="34" height="34" alt=""><img src="/img/reviews/av/mgmebel.webp" width="34" height="34" alt=""></span>
-            <span><b>{{proof.a}}</b><span id="proof-b">{{_proof_b}}</span> <span class="prev">(<span>{{rv.prev}}</span>)</span></span>
+            <span><b>{{proof.a}}</b><span id="proof-b">{{_proof_b}}</span> <span class="prev">(<span>{{rv.prev}}</span>)</span><span class="proof-new">{{_fr_hero}}</span></span>
           </a>
         </div>
       </div>
@@ -228,12 +228,21 @@
 
 <section id="reviews" class="glow">
   <div class="wrap sec">
-    <div class="rv-head">
+    <div class="eyebrow"><i></i><span>{{nav.reviews}}</span></div>
+    <h2>{{fr.h}}</h2>
+    <div class="h2line"></div>
+    <p class="rv-line"><span class="stars" aria-hidden="true">★★★★★</span><span>{{_fr_tot}}</span><a class="rv-cur" href="https://freelancehunt.com/freelancer/nazarii323.html" target="_blank" rel="noopener">{{fr.link}}</a></p>
+    <div class="wall wall-fresh">
+{{!_fr_reviews}}
+    </div>
+    <p class="rv-note">{{fr.note}}</p>
+
+    <div class="rv-head rv-old">
       <div>
-        <div class="eyebrow"><i></i><span>{{nav.reviews}}</span></div>
+        <div class="eyebrow"><i></i><span>{{rv.old}}</span></div>
         <h2>{{rv.h}}</h2>
         <div class="h2line"></div>
-        <p class="rv-line"><span class="stars" aria-hidden="true">★★★★★</span><span id="rv-line">{{_rv_line}}</span><span class="prev">· <span>{{rv.prev}}</span></span><a class="rv-cur" href="https://freelancehunt.com/freelancer/nazarii323.html" target="_blank" rel="noopener">{{rv.cur}}</a></p>
+        <p class="rv-line"><span class="stars" aria-hidden="true">★★★★★</span><span id="rv-line">{{_rv_line}}</span></p>
         <p class="lead">{{rv.sub}}</p>
       </div>
       <div>
@@ -260,6 +269,28 @@
     <div class="h2line"></div>
     <p class="lead">{{w.sub}}</p>
 
+    <h3 class="w-group">2026</h3>
+    <div class="feat work" data-proj="wc" role="button" tabindex="0">
+      <div><div class="shot"><img class="full" loading="lazy" src="/img/cases/whitecorner.webp" width="1176" height="886" alt="{{p.wc.alt}}"></div><div class="cap">whitecorner.com.ua</div></div>
+      <div>
+        <div class="w-tag">{{p.wc.tag}}</div>
+        <h3>{{p.wc.name}}</h3>
+        <p>{{p.wc.lead}}</p>
+        <p class="res"><b>{{pm.result}}:</b> {{p.wc.res}}</p>
+        <div class="tags"><span>HTML/CSS/JS</span><span>PHP</span><span>SSL</span></div>
+        <span class="more">{{w.open}}</span>
+      </div>
+    </div>
+
+    <ol class="cases">
+      <li><div class="case work" data-proj="mebli" role="button" tabindex="0"><span class="n">02</span><div class="w-tag">{{p.mebli.tag}}</div><h3>{{p.mebli.name}}</h3><p>{{p.mebli.lead}}</p><p class="res"><b>{{pm.result}}:</b> {{p.mebli.res}}</p><div class="tags"><span>Joomla</span><span>JoomShopping</span><span>PHP</span><span>.htaccess</span></div><span class="more">{{w.open}}</span></div></li>
+      <li><div class="case work" data-proj="decor" role="button" tabindex="0"><span class="n">03</span><div class="w-tag">{{p.decor.tag}}</div><h3>{{p.decor.name}}</h3><p>{{p.decor.lead}}</p><p class="res"><b>{{pm.result}}:</b> {{p.decor.res}}</p><div class="tags"><span>OpenCart</span><span>PHP</span><span>MySQL</span><span>cPanel</span></div><span class="more">{{w.open}}</span></div></li>
+      <li><div class="case work has-shot" data-proj="ion" role="button" tabindex="0"><div class="shot"><img loading="lazy" src="/img/cases/energosberezhenie.webp" width="960" height="600" alt="{{p.ion.alt}}"></div><span class="n">04</span><div class="w-tag">{{p.ion.tag}}</div><h3>{{p.ion.name}}</h3><p>{{p.ion.lead}}</p><p class="res"><b>{{pm.result}}:</b> {{p.ion.res}}</p><div class="tags"><span>Astro</span><span>PHP</span><span>301</span><span>SSL</span></div><span class="more">{{w.open}}</span></div></li>
+      <li><div class="case work has-shot" data-proj="mp" role="button" tabindex="0"><div class="shot"><img loading="lazy" src="/img/cases/mp-service.webp" width="960" height="600" alt="{{p.mp.alt}}"></div><span class="n">05</span><div class="w-tag">{{p.mp.tag}}</div><h3>{{p.mp.name}}</h3><p>{{p.mp.lead}}</p><p class="res"><b>{{pm.result}}:</b> {{p.mp.res}}</p><div class="tags"><span>HTML/CSS</span><span>schema.org</span><span>Google Ads</span><span>GA4</span></div><span class="more">{{w.open}}</span></div></li>
+      <li class="wide"><div class="case work" data-proj="lands" role="button" tabindex="0"><span class="n">06</span><div class="w-tag">{{p.lands.tag}}</div><h3>{{p.lands.name}}</h3><p>{{p.lands.lead}}</p><p class="res"><b>{{pm.result}}:</b> {{p.lands.res}}</p><div class="tags"><span>Lighthouse</span><span>nginx</span><span>HTTP/2</span><span>WebP</span></div><span class="more">{{w.open}}</span></div></li>
+    </ol>
+
+    <h3 class="w-group">{{w.older}}</h3>
     <div class="feat work" data-proj="shifton" role="button" tabindex="0">
       <div><div class="shot"><img loading="lazy" src="/img/shifton.webp" width="640" height="400" alt="{{w1.alt}}"></div><div class="cap">shifton.com</div></div>
       <div>
@@ -364,9 +395,12 @@
   <div class="in">
     <div class="w-tag" id="pm-tag"></div>
     <h2 id="pm-h">{{pm.h}}</h2>
+    <h3 id="pm-prob-h">{{pm.problem}}</h3>
     <p class="lead" id="pm-lead"></p>
     <h3>{{pm.done}}</h3>
     <ul id="pm-list"></ul>
+    <h3 id="pm-res-h">{{pm.result}}</h3>
+    <p class="lead" id="pm-res"></p>
     <h3>{{pm.stack}}</h3>
     <div class="tags" id="pm-tags"></div>
     <div class="acts">

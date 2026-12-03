@@ -72,22 +72,33 @@
     odin: {name: 'Odin Originals', url: 'https://www.odin-originals.com.ua', stack: ['WordPress', 'WooCommerce', 'SEO', 'Google Search Console', 'PageSpeed']},
     janafit: {name: 'JanaFit', stack: ['Telegram Bot API', 'Python', 'Cron', 'Google Sheets']},
     freelancehunt: {name: 'Freelancehunt', stack: ['Telegram Bot API', 'Freelancehunt API v2', 'Python']},
-    appsscript: {name: 'Apps Script', stack: ['Google Apps Script', 'Google Forms', 'Google Docs', 'Drive']}
+    appsscript: {name: 'Apps Script', stack: ['Google Apps Script', 'Google Forms', 'Google Docs', 'Drive']},
+    // 2026 cases: name comes from L['p.<key>.name'], stack chips from the card itself.
+    wc: {url: 'https://www.whitecorner.com.ua'},
+    mebli: {},
+    decor: {},
+    ion: {url: 'https://energosberezhenie.com'},
+    mp: {url: 'https://mp-service.od.ua'},
+    lands: {}
   };
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var pm = $('pm');
   function openProj(k){
     var P = PROJ[k]; if (!P || !pm.showModal) return;
-    var src = document.querySelector('.work[data-proj="' + k + '"] .shot img');
-    $('pm-shot').innerHTML = src ? '<img src="' + esc(src.getAttribute('src')) + '" width="640" height="400" alt="' + esc(src.alt) + '">' : '';
+    var card = document.querySelector('.work[data-proj="' + k + '"]'), src = card.querySelector('.shot img');
+    $('pm-shot').innerHTML = src ? '<img src="' + esc(src.getAttribute('src')) + '" width="' + esc(src.getAttribute('width')) + '" height="' + esc(src.getAttribute('height')) + '" alt="' + esc(src.alt) + '">' : '';
     $('pm-tag').textContent = L['p.' + k + '.tag'] || '';
-    $('pm-h').textContent = P.name;
+    $('pm-h').textContent = L['p.' + k + '.name'] || P.name;
+    var res = L['p.' + k + '.res'] || '';
+    $('pm-res').textContent = res;
+    $('pm-prob-h').hidden = $('pm-res-h').hidden = $('pm-res').hidden = !res;
     $('pm-lead').textContent = L['p.' + k + '.lead'] || '';
     $('pm-list').innerHTML = (L['p.' + k + '.l'] || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
-    $('pm-tags').innerHTML = P.stack.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('');
+    $('pm-tags').innerHTML = P.stack ? P.stack.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') : card.querySelector('.tags').innerHTML;
     var site = $('pm-site');
     if (P.url) { site.href = P.url; site.textContent = L['pm.visit']; site.style.display = ''; } else { site.removeAttribute('href'); site.style.display = 'none'; }
     pm.showModal();
+    pm.scrollTop = 0;
   }
   if (pm) {
     document.querySelectorAll('.work[data-proj]').forEach(function(w){
