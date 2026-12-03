@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://siteboosty.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteboosty.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/"/>
+  </url>
+  <url>
+    <loc>https://siteboosty.com/ru/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteboosty.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/"/>
+  </url>
+  <url>
+    <loc>https://siteboosty.com/en/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://siteboosty.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://siteboosty.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://siteboosty.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siteboosty.com/"/>
   </url>
 </urlset>

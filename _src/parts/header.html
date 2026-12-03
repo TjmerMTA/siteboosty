@@ -1,0 +1,31 @@
+<header id="hdr">
+  <div class="wrap hdr">
+    <a class="logo" href="{{_logo}}" aria-label="SiteBoosty"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Site<b>Boosty</b></span></a>
+    <nav class="menu" aria-label="{{nav.label}}">
+      <a href="{{_base}}#services">{{nav.services}}</a>
+      <a href="{{_base}}#offers">{{nav.prices}}</a>
+      <a href="{{_base}}#work">{{nav.cases}}</a>
+      <a href="{{_base}}#reviews">{{nav.reviews}}</a>
+      {{#_blog}}<a href="{{_blog}}">{{nav.blog}}</a>{{/_blog}}
+    </nav>
+    <nav class="langs" id="lang" aria-label="{{lang.label}}">{{!_langs}}</nav>
+    <a class="btn btn-lime h-cta js-tg" href="https://t.me/webdev342" target="_blank" rel="noopener" onclick="lead('telegram')"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>{{cta.tg}}</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="{{nav.label}}">
+      <svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="{{nav.label}}">
+    <a class="ml" href="{{_base}}#services">{{nav.services}}</a>
+    <a class="ml" href="{{_base}}#offers">{{nav.prices}}</a>
+    <a class="ml" href="{{_base}}#work">{{nav.cases}}</a>
+    <a class="ml" href="{{_base}}#reviews">{{nav.reviews}}</a>
+    <a class="ml" href="{{_base}}#how">{{nav.how}}</a>
+    <a class="ml" href="{{_base}}#faq">{{nav.faq}}</a>
+    {{#_blog}}<a class="ml" href="{{_blog}}">{{nav.blog}}</a>{{/_blog}}
+    <div class="mact">
+      <a class="btn btn-lime js-tg" href="https://t.me/webdev342" target="_blank" rel="noopener" onclick="lead('telegram')"><svg aria-hidden="true"><use href="#i-tg"/></svg><span>{{cta.tg}}</span></a>
+      <a class="btn btn-ghost js-phone js-phone-num" href="tel:+380686573262" onclick="lead('phone')">+380 68 657 32 62</a>
+    </div>
+  </nav>
+</header>
