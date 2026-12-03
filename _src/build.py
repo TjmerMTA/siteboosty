@@ -276,7 +276,7 @@ def base_ctx(d, lang, home_page, lang_targets=None, cur=None):
     return dict(d, _lang=lang, _logo='#top' if home_page else HOME[lang], _base='' if home_page else HOME[lang],
                 _blog=blog_url(lang), _langs=lang_links(lang_targets or HOME, cur), _preload=preload(lang),
                 _vcss=vhash('assets/site.css'), _vjs=vhash('assets/site.js'), _tg='telegram', _ph='phone',
-                _ogtype='website', _extrahead='')
+                _ogtype='website', _extrahead='', _earlyhead='')
 
 
 def crumbs(items):
@@ -335,6 +335,10 @@ def build_home(dicts, pages):
         ck = ['rv.c1', 'rv.c2', 'rv.c3', 'rv.c4', 'rv.c5']
         alts = {l: HOME[l] for l in LANGS}
         ctx = base_ctx(d, lang, True, cur=lang)
+        if lang == 'uk':  # old one-address links like /?lang=ru: go to the language's own address before anything paints
+            ctx['_earlyhead'] = ('<script>(function(){var p=new URLSearchParams(location.search),l=p.get("lang");'
+                                 'if(l==="ru"||l==="en"){p.delete("lang");var q=p.toString();'
+                                 'location.replace("/"+l+"/"+(q?"?"+q:"")+location.hash);}})();</script>\n')
         ctx.update(
             _title=d['title'], _desc=d['desc'], _ogtitle=d['og.title'], _canon=SITE + HOME[lang],
             _robots='index,follow,max-image-preview:large', _alts=alternates(alts, '/'),
@@ -468,7 +472,18 @@ def build_sitemap(pages):
           '        xmlns:xhtml="http://www.w3.org/1999/xhtml">%s\n</urlset>\n' % urls)
 
 
+def check_css():
+    """The site header is styled as .site-header. A rule on the bare <header> element would also hit the
+    page-title <header> of articles and blog pages (it once made them sticky over the text), so stop the build."""
+    css = re.sub(r'/\*.*?\*/', '', read(ROOT, 'assets', 'site.css'), flags=re.S)
+    for sel in re.findall(r'([^{}]+)\{', css):
+        for part in sel.split(','):
+            if re.search(r'(?<![\w.#-])header(?![\w-])', part):
+                raise SystemExit('build failed: assets/site.css styles the bare <header> element (%r); use .site-header' % part.strip())
+
+
 def main():
+    check_css()
     dicts = {l: json.loads(read(SRC, 'i18n', l + '.json')) for l in LANGS}
     texts = load_texts()
     pages = []

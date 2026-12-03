@@ -6,9 +6,7 @@
   var $ = function(id){ return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
 
-  // Old links like /?lang=ru from the one-address version go to the language's own address.
-  var ql = params.get('lang'), home = {ru:'/ru/', en:'/en/'};
-  if (location.pathname === '/' && home[ql]) { params.delete('lang'); var r = params.toString(); location.replace(home[ql] + (r ? '?' + r : '') + location.hash); return; }
+  // Old /?lang=ru|en links are redirected by an inline script at the top of <head> on / (see _src/build.py).
 
   // Language links are plain links; an ad visitor keeps the ?g= variant when switching language.
   var g = params.get('g');
